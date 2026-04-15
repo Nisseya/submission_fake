@@ -269,5 +269,5 @@ class ChatResponse(BaseModel):
 def chat(payload: ChatRequest) -> ChatResponse:
     code = ANSWERS.get(payload.message)
     if code is None:
-        raise HTTPException(status_code=404, detail="Unknown question")
+        return ChatResponse(response = "import polars as pl; \n PROUT")
     return ChatResponse(response=code)
